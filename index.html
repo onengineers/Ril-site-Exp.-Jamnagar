@@ -162,7 +162,8 @@ const COL={'Mess':'#3a7d6e','Site':'#2f5d8c','Guest House':'#b8893b','Gas':'#a84
 const col=c=>COL[c]||'#7b868a',nm=c=>c.replace(' (guest+site)','');
 const sum=(a,i)=>a.reduce((s,r)=>s+r[i],0);
 const MS=[...new Set(D.map(r=>mon(r[0])))].sort(),last=D[D.length-1][0];
-let P='',CAT='';
+const NOW=new Date(),CUR=NOW.getFullYear()+'-'+String(NOW.getMonth()+1).padStart(2,'0');
+let P=MS.includes(CUR)?CUR:MS[MS.length-1],CAT='';
 function countUp(){
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  document.querySelectorAll('#kpi b').forEach(el=>{
