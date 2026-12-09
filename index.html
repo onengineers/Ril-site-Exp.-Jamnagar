@@ -156,6 +156,32 @@ h2:before{content:"";width:4px;height:20px;border-radius:2px;background:linear-g
  .dock a.on svg{stroke:#e6c27a}
  .seg .pill{padding:7px 15px}
 }
+
+.accbar{display:flex;justify-content:space-between;align-items:center;margin:30px 4px 2px}
+.accbar span{font-family:var(--serif);font-size:19px;font-weight:600;display:flex;align-items:center;gap:10px}
+.accbar span:before{content:"";width:4px;height:20px;border-radius:2px;background:linear-gradient(#d9ae5f,#b8893b)}
+#xall{background:none;border:1px solid var(--line);color:var(--mute);padding:6px 14px;font-size:12.5px;border-radius:20px;min-height:34px}
+#xall:hover{border-color:var(--acc);color:var(--ink)}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);margin-top:12px;overflow:hidden;scroll-margin-top:72px;transition:border-color .3s,box-shadow .3s}
+.acc:hover{box-shadow:0 10px 30px rgba(15,26,43,.12)}
+.acc.open{border-color:rgba(184,137,59,.6)}
+.acc-h{display:flex;align-items:center;gap:14px;width:100%;padding:15px 18px;background:none;border:0;border-radius:0;color:var(--ink);text-align:left;min-height:70px;cursor:pointer}
+.ai{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#0c1a2e,#22497f);color:#e6c27a;box-shadow:inset 0 0 0 1px rgba(217,174,95,.5),0 4px 12px rgba(12,26,46,.25)}
+.at{flex:1;min-width:0}
+.at b{display:block;font-family:var(--serif);font-size:17.5px;font-weight:600}
+.at small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{flex:none;color:var(--mute);transition:transform .4s cubic-bezier(.2,.8,.2,1),color .2s}
+.acc.open .chev{transform:rotate(180deg);color:var(--acc)}
+.acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.acc.open .acc-b{grid-template-rows:1fr}
+.acc-i{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .45s}
+.acc.open .acc-i{visibility:visible;transition-delay:0s}
+.acc-p{padding:2px 18px 18px;border-top:1px solid var(--line);padding-top:16px}
+.acc-p .tb{border:1px solid var(--line);border-radius:12px}
+.acc-p .cards{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.acc-p .hint{margin:0 0 12px}
+@media(max-width:759px){.acc-h{padding:13px 14px;min-height:66px}.ai{width:40px;height:40px}.acc-p{padding:14px 12px 14px}.accbar span{font-size:18px}}
+@media print{.acc-b{grid-template-rows:1fr!important}.acc-i{visibility:visible!important}.chev,.accbar{display:none}}
 @media print{.dock{display:none!important}}
 @media print{nav,.acts,.per,.f,.more,.cards{display:none!important}.desk{display:block!important}body{background:#fff}.c{box-shadow:none;break-inside:avoid}header{background:#fff!important;color:#000;border-bottom:2px solid #000}.rv{animation:none;opacity:1;transform:none}}
 </style>
@@ -171,19 +197,36 @@ h2:before{content:"";width:4px;height:20px;border-radius:2px;background:linear-g
 <span id="ov" class="anc"></span>
 <div class="kpi rv" id="kpi"></div>
 <div class="hl rv" id="hl" style="animation-delay:.08s"></div>
-<h2 id="sp">Where the money went</h2>
+<div class="accbar"><span>Details</span><button id="xall" type="button">Expand all</button></div>
+<section class="acc rv" id="sp">
+<button class="acc-h" type="button" aria-expanded="false" aria-controls="sp-b"><span class="ai"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15.5 3.6A9 9 0 0 1 20.4 8.5H15.5z"/></svg></span><span class="at"><b>Where the money went</b><small id="sp-s"></small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="acc-b" id="sp-b"><div class="acc-i"><div class="acc-p">
 <p class="hint">Tap a category to see its entries.</p>
-<div class="c rv" style="animation-delay:.14s"><div class="donut" id="dn"></div></div>
-<h2 id="fu">Funds received</h2>
-<div class="c wrap" style="padding:0"><table id="ft"></table></div>
-<h2 id="tp">Ten biggest expenses</h2>
-<div class="c wrap desk" style="padding:0"><table id="tt"></table></div>
-<div class="c cards" style="padding:0" id="tcards"></div>
-<h2 id="en">All entries <span class="hint" id="cnt"></span></h2>
+<div class="donut" id="dn"></div>
+</div></div></div>
+</section>
+<section class="acc rv" id="fu">
+<button class="acc-h" type="button" aria-expanded="false" aria-controls="fu-b"><span class="ai"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 8l11-4v2"/><circle cx="16.5" cy="13.5" r="1.2"/></svg></span><span class="at"><b>Funds received</b><small id="fu-s"></small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="acc-b" id="fu-b"><div class="acc-i"><div class="acc-p">
+<div class="wrap tb"><table id="ft"></table></div>
+</div></div></div>
+</section>
+<section class="acc rv" id="tp">
+<button class="acc-h" type="button" aria-expanded="false" aria-controls="tp-b"><span class="ai"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11M12 21V4M19 21v-7"/></svg></span><span class="at"><b>Ten biggest expenses</b><small id="tp-s"></small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="acc-b" id="tp-b"><div class="acc-i"><div class="acc-p">
+<div class="wrap desk tb"><table id="tt"></table></div>
+<div class="cards" id="tcards"></div>
+</div></div></div>
+</section>
+<section class="acc rv" id="en">
+<button class="acc-h" type="button" aria-expanded="false" aria-controls="en-b"><span class="ai"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><span class="at"><b>All entries</b><small id="cnt"></small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="acc-b" id="en-b"><div class="acc-i"><div class="acc-p">
 <div class="f"><select id="fc" aria-label="Category"></select><input id="fq" type="search" placeholder="Search particulars" aria-label="Search"><button class="ex" id="clr" type="button">Clear</button><button class="ex" id="csv" type="button">Export CSV</button></div>
-<div class="c wrap desk" style="padding:0"><table id="lt"></table></div>
-<div class="c cards" style="padding:0" id="lc"></div>
+<div class="wrap desk tb"><table id="lt"></table></div>
+<div class="cards" id="lc"></div>
 <button class="more" id="more" type="button">Show more</button>
+</div></div></div>
+</section>
 <p class="ft">ON ENGINEERING & CONSTRUCTION · Jamnagar · Amounts in Indian rupees (₹)<br>Generated from the Excel ledger on 08-12-2026</p>
 <div class="dock" role="navigation" aria-label="Sections"><a href="#ov" data-s="ov"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Overview</span></a><a href="#sp" data-s="sp"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15.5 3.6A9 9 0 0 1 20.4 8.5H15.5z"/></svg><span>Spending</span></a><a href="#fu" data-s="fu"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 8l11-4v2"/><circle cx="16.5" cy="13.5" r="1.2"/></svg><span>Funds</span></a><a href="#tp" data-s="tp"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V11M12 21V4M19 21v-7"/></svg><span>Top</span></a><a href="#en" data-s="en"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Entries</span></a></div>
 </main>
@@ -209,6 +252,10 @@ function countUp(){
   (function s(t){const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3);el.textContent=p<1?fmt(to*e):tx;if(p<1)requestAnimationFrame(s)})(t0);
  });
 }
+function toggleAcc(id,open){const s=$(id),h=s.querySelector('.acc-h');const o=open===undefined?!s.classList.contains('open'):open;s.classList.toggle('open',o);h.setAttribute('aria-expanded',o);syncAll()}
+function syncAll(){const a=[...document.querySelectorAll('.acc')];$('xall').textContent=a.every(s=>s.classList.contains('open'))?'Collapse all':'Expand all'}
+document.querySelectorAll('.acc-h').forEach(h=>h.addEventListener('click',()=>toggleAcc(h.parentElement.id)));
+$('xall').addEventListener('click',()=>{const a=[...document.querySelectorAll('.acc')],all=a.every(s=>s.classList.contains('open'));a.forEach(s=>{s.classList.toggle('open',!all);s.querySelector('.acc-h').setAttribute('aria-expanded',!all)});syncAll()});
 function per(){$('per').innerHTML='<span>Period</span><div class="seg">'+['',...MS].map(m=>`<button class="pill" type="button" data-m="${m}" aria-pressed="${m==P}">${m?mname(m,1):'All time'}</button>`).join('')+'</div>';const a=$('per').querySelector('[aria-pressed=true]');if(a)a.scrollIntoView({inline:'center',block:'nearest'})}
 $('per').addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;P=b.dataset.m;per();render()});
 function view(){
@@ -235,10 +282,14 @@ function render(){
  $('tcards').innerHTML=E.slice().sort((a,b)=>b[4]-a[4]).slice(0,10).map(r=>`<div class="e"><div class="p">${esc(r[2])}</div><div class="m">${dmy(r[0])} · ${nm(r[1])}</div><div class="a n out">${inr(r[4])}</div></div>`).join('');
  const cs=Object.keys(D.filter(r=>r[4]).reduce((o,r)=>(o[r[1]]=1,o),{}));
  $('fc').innerHTML='<option value="">All categories</option>'+cs.map(c=>`<option ${c==CAT?'selected':''}>${c}</option>`).join('')+`<option value="Fund" ${CAT=='Fund'?'selected':''}>Funds received</option>`;
+ const es=(id,s)=>{$(id).textContent=s};
+ es('sp-s',E.length?nm(cl[0])+' '+inr(cat[cl[0]])+' · '+(cat[cl[0]]/exp*100).toFixed(0)+'% of spending':'No spending in this period');
+ const nsrc=Object.keys(fs).length;es('fu-s',rec?inr(rec)+' from '+nsrc+(nsrc==1?' source':' sources'):'No funds received in this period');
+ es('tp-s',E.length?'Largest '+inr(be[4])+' · '+(be[2].length>32?be[2].slice(0,32)+'…':be[2]):'No spending in this period');
  rows();
  countUp();
 }
-$('dn').addEventListener('click',e=>{const b=e.target.closest('.dr');if(!b)return;CAT=b.dataset.c;$('fc').value=CAT;rows();$('en').scrollIntoView({behavior:'smooth'})});
+$('dn').addEventListener('click',e=>{const b=e.target.closest('.dr');if(!b)return;CAT=b.dataset.c;$('fc').value=CAT;rows();toggleAcc('en',true);setTimeout(()=>$('en').scrollIntoView({behavior:'smooth'}),60)});
 let L=[],sh=0;const PG=50;
 function rows(){
  const q=$('fq').value.toLowerCase(),c=$('fc').value;CAT=c;
@@ -251,7 +302,7 @@ function add(){
   $('lc').insertAdjacentHTML('beforeend',`<div class="e"><div class="p">${esc(r[2])||'(no detail)'}</div><div class="m">${dmy(r[0])} · ${c}</div><div class="a n ${i?'in':'out'}">${i?'+':'−'}${inr(i?r[3]:r[4])}</div></div>`)});
  sh=Math.min(L.length,sh+PG);$('more').style.display=sh<L.length?'block':'none';
  $('tf').innerHTML=`<tr><td colspan="3">Total of ${L.length} entries</td><td class="n in">${inr(sum(L,3))}</td><td class="n out">${inr(sum(L,4))}</td></tr>`;
- $('cnt').textContent='· '+L.length+' shown, spent '+inr(sum(L,4));
+ $('cnt').textContent=L.length+(L.length==1?' entry':' entries')+' · spent '+inr(sum(L,4))+' · search, filter and export';
  if(!L.length)$('lc').innerHTML='<p class="ft">No entries match.</p>';
 }
 fc=$('fc');fc.addEventListener('input',rows);$('fq').addEventListener('input',rows);
@@ -265,7 +316,9 @@ $('th').addEventListener('click',()=>{const r=document.documentElement,d=getComp
 
 (function(){const ids=['ov','sp','fu','tp','en'],links=document.querySelectorAll('[data-s]');let q=0;
  const set=id=>links.forEach(a=>a.classList.toggle('on',a.dataset.s===id));
- let lock=0;links.forEach(a=>a.addEventListener('click',()=>{set(a.dataset.s);lock=Date.now()+900}));
+ let lock=0;links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const id=a.dataset.s,s=document.getElementById(id);set(id);lock=Date.now()+1800;
+  const go=()=>scrollTo({top:Math.max(0,s.getBoundingClientRect().top+scrollY-(id=='ov'?150:74)),behavior:'smooth'});
+  if(s.classList.contains('acc')&&!s.classList.contains('open')){toggleAcc(id,true);setTimeout(go,480)}else go()}));
  const upd=()=>{q=0;if(Date.now()<lock)return;let cur='ov';const y=Math.max(150,innerHeight*.22);
   ids.forEach(i=>{const el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<=y)cur=i});
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur='en';set(cur)};
